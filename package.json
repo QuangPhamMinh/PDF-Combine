@@ -1,0 +1,16 @@
+{
+  "name": "pdf-combiner",
+  "version": "1.0.0",
+  "description": "Browser-based PDF combiner (Stapler-style UI) written in TypeScript, powered by pdf-lib",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "serve": "npx http-server . -p 8080 -c-1"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "pdf-lib": "^1.17.1",
+    "jszip": "^3.10.1"
+  }
+}

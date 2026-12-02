@@ -1,0 +1,59 @@
+interface MenuItem {
+  label?: string;
+  shortcut?: string;
+  action?: () => void;
+  disabled?: () => boolean;
+  separator?: boolean;
+}
+interface MenuDef { label: string; items: MenuItem[]; }
+
+class MenuBar {
+  el: HTMLElement;
+  private openIdx = -1;
+  private tops: HTMLElement[] = [];
+  private drops: HTMLElement[] = [];
+
+  constructor(private menus: MenuDef[]) {
+    this.el = h("div", { class: "menubar", role: "menubar" });
+    menus.forEach((m, i) => {
+      const top = h("button", { type: "button", class: "menu-top", onclick: (e: Event) => { e.stopPropagation(); this.toggle(i); } }, m.label);
+      top.addEventListener("mouseenter", () => { if (this.openIdx >= 0 && this.openIdx !== i) this.show(i); });
+      const drop = h("div", { class: "menu-drop", role: "menu" });
+      const wrap = h("div", { class: "menu-wrap" }, top, drop);
+      this.tops.push(top);
+      this.drops.push(drop);
+      this.el.append(wrap);
+    });
+    document.addEventListener("click", () => this.hide());
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") this.hide(); });
+    window.addEventListener("blur", () => this.hide());
+  }
+
+  private toggle(i: number): void {
+    if (this.openIdx === i) this.hide(); else this.show(i);
+  }
+
+  private show(i: number): void {
+    this.hide();
+    this.openIdx = i;
+    const drop = this.drops[i];
+    drop.replaceChildren();
+    for (const it of this.menus[i].items) {
+      if (it.separator) { drop.append(h("div", { class: "menu-sep" })); continue; }
+      const dis = it.disabled ? it.disabled() : false;
+      drop.append(h("button", {
+        type: "button", class: "menu-item", disabled: dis, role: "menuitem",
+        onclick: (e: Event) => { e.stopPropagation(); this.hide(); it.action?.(); },
+      }, h("span", null, it.label || ""), h("span", { class: "sc" }, it.shortcut || "")));
+    }
+    drop.classList.add("show");
+    this.tops[i].classList.add("active");
+  }
+
+  private hide(): void {
+    if (this.openIdx < 0) return;
+    this.drops[this.openIdx].classList.remove("show");
+    this.tops[this.openIdx].classList.remove("active");
+    this.openIdx = -1;
+  }
+}

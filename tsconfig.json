@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM", "DOM.Iterable", "DOM.AsyncIterable"],
+    "rootDir": "src",
+    "outDir": "js",
+    "strict": true,
+    "skipLibCheck": true,
+    "types": [],
+    "newLine": "lf"
+  },
+  "files": [
+    "src/types.ts",
+    "src/util.ts",
+    "src/icons.ts",
+    "src/store.ts",
+    "src/fsio.ts",
+    "src/pdf.ts",
+    "src/output.ts",
+    "src/modal.ts",
+    "src/listpanel.ts",
+    "src/menu.ts",
+    "src/dialogs.ts",
+    "src/app.ts"
+  ]
+}
